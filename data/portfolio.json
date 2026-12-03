@@ -107,12 +107,30 @@
     }
   },
   "links": [
-    { "url": "/", "name": "Portfólio" },
-    { "url": "https://www.instagram.com/avelinosimao_/", "name": "Instagram" },
-    { "url": "https://www.linkedin.com/in/avelino-sim%C3%A3o-60913b395/", "name": "LinkedIn" },
-    { "url": "/cv-avelino-simao.pdf", "name": "Currículo / CV (PDF)" },
-    { "url": "mailto:simaoavelino13@gmail.com", "name": "simaoavelino13@gmail.com" },
-    { "url": "tel:+244935037678", "name": "+244 935037678" }
+    {
+      "url": "/",
+      "name": "Portfólio"
+    },
+    {
+      "url": "https://www.instagram.com/avelinosimao_/",
+      "name": "Instagram"
+    },
+    {
+      "url": "https://www.linkedin.com/in/avelino-sim%C3%A3o-60913b395/",
+      "name": "LinkedIn"
+    },
+    {
+      "url": "/cv-avelino-simao.pdf",
+      "name": "Currículo / CV (PDF)"
+    },
+    {
+      "url": "mailto:simaoavelino13@gmail.com",
+      "name": "simaoavelino13@gmail.com"
+    },
+    {
+      "url": "tel:+244935037678",
+      "name": "+244 935037678"
+    }
   ],
   "projects": [
     {
@@ -122,12 +140,47 @@
       "coverUrl": "/assets/projects/ultimate-burn.jpg",
       "color": "#d94f30",
       "colorDark": "#ff8566",
-      "categories": ["webDevelopment", "uxUiDesign"],
+      "categories": [
+        "webDevelopment",
+        "uxUiDesign"
+      ],
       "year": 2026,
       "client": "Ultimate Burn CrossFit",
       "website": "https://ultimate-burn-crossfit-site.vercel.app/",
       "descriptionPT": "Website oficial da Ultimate Burn CrossFit, box oficial afiliada à CrossFit na Marginal de Luanda, Angola. Inclui apresentação de treinos (WODs), horários, planos e contacto direto.",
-      "descriptionEN": "Official website for Ultimate Burn CrossFit, a CrossFit box located at Marginal de Luanda, Angola. Built with a modern responsive interface, class schedules, plans, and direct contact flows."
+      "descriptionEN": "Official website for Ultimate Burn CrossFit, a CrossFit box located at Marginal de Luanda, Angola. Built with a modern responsive interface, class schedules, plans, and direct contact flows.",
+      "sectionsPT": [
+        {
+          "heading": "Sobre o projeto",
+          "body": "Website oficial da Ultimate Burn CrossFit, box oficial afiliada à CrossFit há 9 anos na Marginal de Luanda, Angola (\"Somos Fit, Somos UB CrossFit\"). Desenvolvido com foco em performance, clareza visual e conversão de novos alunos."
+        },
+        {
+          "heading": "Pilares & Planos apresentados",
+          "body": "A página apresenta os 4 pilares da metodologia — WODs diários de alta intensidade, Musculação & Força Pura, Comunidade UB e Performance & Competição — além dos planos Passe Diário (Drop-in), CrossFit Ilimitado, Aula Experimental e depoimentos de atletas."
+        }
+      ],
+      "sectionsEN": [
+        {
+          "heading": "About the project",
+          "body": "Official website for Ultimate Burn CrossFit, an official CrossFit-affiliated box on Marginal de Luanda, Angola. Built for high visual clarity, performance, and trial-class conversion."
+        },
+        {
+          "heading": "Core pillars & plans",
+          "body": "Showcases the 4 training pillars — daily WODs, Strength & Conditioning, UB Community, and Competition Performance — along with Drop-in Pass, Unlimited CrossFit, Trial Class plans, and athlete testimonials."
+        }
+      ],
+      "gallery": [
+        {
+          "id": "ub-1",
+          "url": "/assets/projects/ultimate-burn-1.jpg",
+          "alt": "Atleta Ultimate Burn CrossFit em competição"
+        },
+        {
+          "id": "ub-2",
+          "url": "/assets/projects/ultimate-burn-2.jpg",
+          "alt": "Treino de alta performance na Ultimate Burn CrossFit"
+        }
+      ]
     },
     {
       "slug": "fabulous-planner",
@@ -136,12 +189,48 @@
       "coverUrl": "/assets/projects/fabulous-planner.jpg",
       "color": "#9c4a6b",
       "colorDark": "#f0a3c2",
-      "categories": ["webDevelopment", "uxUiDesign", "branding"],
+      "categories": [
+        "webDevelopment",
+        "uxUiDesign",
+        "branding"
+      ],
       "year": 2026,
       "client": "Fabulous Planner Eventos & Solutions",
       "website": "https://fabulous-planner-eventos-solutions.vercel.app/",
       "descriptionPT": "Plataforma web institucional da Fabulous Planner — Eventos & Solutions em Angola, dedicada a casamentos, eventos sociais e corporativos com protocolo, decoração e produção à medida.",
-      "descriptionEN": "Institutional web platform for Fabulous Planner — Eventos & Solutions in Angola, showcasing corporate and social event planning services with a clean, responsive layout."
+      "descriptionEN": "Institutional web platform for Fabulous Planner — Eventos & Solutions in Angola, showcasing corporate and social event planning services with a clean, responsive layout.",
+      "sectionsPT": [
+        {
+          "heading": "Sobre o projeto",
+          "body": "Plataforma web institucional da Fabulous Planner — Eventos & Solutions em Luanda, Angola, dedicada à criação e coordenação de casamentos de sonho, eventos sociais e eventos corporativos de alto padrão."
+        },
+        {
+          "heading": "Serviços & Espaços exclusivos",
+          "body": "Estruturada em quatro áreas principais — Eventos, Catering, Decor e Venues — destacando espaços parceiros como Quinta Imperial, Lounge Atlântico e Palacete Talatona, com foco em protocolo, cenografia e produção à medida."
+        }
+      ],
+      "sectionsEN": [
+        {
+          "heading": "About the project",
+          "body": "Institutional web platform for Fabulous Planner — Eventos & Solutions in Luanda, Angola, focused on luxury weddings, social celebrations, and corporate event management."
+        },
+        {
+          "heading": "Services & Partner Venues",
+          "body": "Organized around four main areas — Events, Catering, Decor, and Venues — highlighting partner spaces such as Quinta Imperial, Lounge Atlântico, and Palacete Talatona with bespoke protocol and scenography."
+        }
+      ],
+      "gallery": [
+        {
+          "id": "fp-1",
+          "url": "/assets/projects/fabulous-planner-1.jpg",
+          "alt": "Cenografia e decoração Fabulous Planner"
+        },
+        {
+          "id": "fp-2",
+          "url": "/assets/projects/fabulous-planner-2.jpg",
+          "alt": "Evento social organizado pela Fabulous Planner"
+        }
+      ]
     },
     {
       "slug": "ver-go",
@@ -150,12 +239,47 @@
       "coverUrl": "/assets/projects/ver-go.svg",
       "color": "#306895",
       "colorDark": "#7cc4ff",
-      "categories": ["webDevelopment", "uxUiDesign"],
+      "categories": [
+        "webDevelopment",
+        "uxUiDesign"
+      ],
       "year": 2026,
       "client": "verGo Angola",
       "website": "https://ver-go.vercel.app/",
       "descriptionPT": "verGo — Plataforma de bilhetes de cinema em Angola. Permite explorar filmes em cartaz, escolher lugares e receber o bilhete com QR Code diretamente no telemóvel.",
-      "descriptionEN": "verGo — Cinema ticketing web application in Angola. Designed for fast movie discovery, showtime browsing, and digital QR code ticket booking."
+      "descriptionEN": "verGo — Cinema ticketing web application in Angola. Designed for fast movie discovery, showtime browsing, and digital QR code ticket booking.",
+      "sectionsPT": [
+        {
+          "heading": "Sobre o projeto",
+          "body": "verGo — Plataforma de bilhetes de cinema online em Angola. Permite explorar os filmes em cartaz, consultar horários de sessões, escolher o lugar na sala e receber o bilhete com QR Code diretamente no telemóvel."
+        },
+        {
+          "heading": "Experiência do utilizador",
+          "body": "Interface moderna e responsiva concebida para descoberta rápida de estreias, navegação fluida por sessões e emissão digital de bilhetes sem filas."
+        }
+      ],
+      "sectionsEN": [
+        {
+          "heading": "About the project",
+          "body": "verGo — Online cinema ticketing platform in Angola. Users can browse movies currently showing, check showtimes, select seats, and receive digital QR code tickets on their phone."
+        },
+        {
+          "heading": "User Experience",
+          "body": "Modern responsive interface designed for fast movie discovery, smooth showtime browsing, and queue-free digital ticket delivery."
+        }
+      ],
+      "gallery": [
+        {
+          "id": "vg-1",
+          "url": "/assets/projects/ver-go-1.jpg",
+          "alt": "Cartaz de filmes em destaque na plataforma verGo"
+        },
+        {
+          "id": "vg-2",
+          "url": "/assets/projects/ver-go-2.jpg",
+          "alt": "Catálogo de estreias na plataforma verGo"
+        }
+      ]
     },
     {
       "slug": "md-flor-spa",
@@ -164,12 +288,43 @@
       "coverUrl": "/assets/projects/md-flor-spa.jpg",
       "color": "#30958c",
       "colorDark": "#89dfd6",
-      "categories": ["webDevelopment", "uxUiDesign", "branding"],
+      "categories": [
+        "webDevelopment",
+        "uxUiDesign",
+        "branding"
+      ],
       "year": 2026,
       "client": "MD Flor Spa",
       "website": "https://md-flor-spa.vercel.app/",
       "descriptionPT": "Website da MD Flor Spa, espaço de estética e bem-estar em Talatona, Luanda, apresentando serviços de depilação a laser, micropigmentação, limpeza facial, massagens e agendamentos.",
-      "descriptionEN": "Website for MD Flor Spa, an aesthetics and wellness studio in Talatona, Luanda, presenting treatments, booking information, and visual identity."
+      "descriptionEN": "Website for MD Flor Spa, an aesthetics and wellness studio in Talatona, Luanda, presenting treatments, booking information, and visual identity.",
+      "sectionsPT": [
+        {
+          "heading": "Sobre o projeto",
+          "body": "Website institucional da MD Flor Spa, espaço de estética e bem-estar localizado em Talatona, Luanda, Angola (\"Realça a tua beleza. Eleva a tua autoestima.\")."
+        },
+        {
+          "heading": "Serviços & Agendamento",
+          "body": "Apresenta os rituais de massagem e alívio de tensão, depilação a laser, micropigmentação e limpeza facial, com design acolhedor e acesso direto para agendamento de sessões."
+        }
+      ],
+      "sectionsEN": [
+        {
+          "heading": "About the project",
+          "body": "Website for MD Flor Spa, an aesthetics and wellness studio in Talatona, Luanda, Angola (\"Enhance your beauty. Elevate your self-esteem.\")."
+        },
+        {
+          "heading": "Services & Booking",
+          "body": "Highlights massage and tension-relief rituals, laser hair removal, micropigmentation, and facial treatments with a welcoming layout and direct session booking."
+        }
+      ],
+      "gallery": [
+        {
+          "id": "md-1",
+          "url": "/assets/projects/md-flor-spa-1.jpg",
+          "alt": "Tratamentos faciais e bem-estar MD Flor Spa"
+        }
+      ]
     }
   ]
 }

@@ -45,6 +45,44 @@ function buildNextProjects(projects) {
 function buildFullProject(p, idx, locale) {
   const isEn = locale === "en";
   const desc = isEn ? p.descriptionEN : p.descriptionPT;
+  const sections = (isEn ? p.sectionsEN : p.sectionsPT) || [
+    {
+      heading: isEn ? "About the project" : "Sobre o projeto",
+      body: desc,
+    },
+  ];
+  const gallery = p.gallery || [];
+
+  const children = [];
+  for (const sec of sections) {
+    children.push({
+      type: "heading-six",
+      children: [{ text: sec.heading }],
+    });
+    children.push({
+      type: "paragraph",
+      children: [{ text: sec.body }],
+    });
+  }
+
+  for (const img of gallery) {
+    children.push({
+      type: "embed",
+      nodeId: img.id,
+      children: [{ text: "" }],
+      nodeType: "Asset",
+    });
+  }
+
+  const references = gallery.map((img) => ({
+    id: img.id,
+    mimeType: "image/jpeg",
+    width: 1200,
+    height: 800,
+    altText: img.alt || p.title,
+    localizations: [{ locale, url: img.url }],
+  }));
+
   return {
     title: p.title,
     orderNumber: idx,
@@ -64,19 +102,8 @@ function buildFullProject(p, idx, locale) {
     description: desc,
     website: p.website,
     content: {
-      json: {
-        children: [
-          {
-            type: "heading-six",
-            children: [{ text: isEn ? "About the project" : "Sobre o projeto" }],
-          },
-          {
-            type: "paragraph",
-            children: [{ text: desc }],
-          },
-        ],
-      },
-      references: [],
+      json: { children },
+      references,
     },
   };
 }
