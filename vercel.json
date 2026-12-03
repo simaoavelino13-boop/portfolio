@@ -2,12 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "buildCommand": "node scripts/build-next-data.mjs",
-  "outputDirectory": "mirror",
+  "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
   "functions": {
     "api/*.js": {
-      "includeFiles": "{data/**,mirror/**/*.html}"
+      "includeFiles": "{data/**,public/**/*.html}"
     }
   },
   "rewrites": [

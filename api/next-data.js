@@ -1,4 +1,4 @@
-import { renderDynamicNextData } from "../lib/portfolio.mjs";
+import { renderDynamicNextData } from "../src/portfolio.mjs";
 
 export default function handler(req, res) {
   const target =

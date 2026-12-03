@@ -2,11 +2,11 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import {
-  MIRROR_DIR,
+  PUBLIC_DIR,
   loadPortfolioData,
   renderDynamicHtml,
   renderDynamicNextData,
-} from "./lib/portfolio.mjs";
+} from "./portfolio.mjs";
 
 const PORT = Number(process.env.PORT) || 4173;
 const HOST = process.env.HOST || "127.0.0.1";
@@ -36,8 +36,8 @@ const TYPES = {
 function resolveStaticAsset(urlPath) {
   const clean = decodeURIComponent(urlPath.split("?")[0]).replace(/^\/+/, "");
   if (!clean) return null;
-  const p = path.join(MIRROR_DIR, clean);
-  if (!p.startsWith(MIRROR_DIR + path.sep)) return null;
+  const p = path.join(PUBLIC_DIR, clean);
+  if (!p.startsWith(PUBLIC_DIR + path.sep)) return null;
   if (fs.existsSync(p) && fs.statSync(p).isFile()) return p;
   return null;
 }

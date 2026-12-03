@@ -1,16 +1,4 @@
-.sync-*
-shots/
+docs/
 *.log
 *.pid
 *.out
-crawl*.json
-sync-report*.json
-mirror.mjs
-mirror2.mjs
-proxy.mjs
-drive.mjs
-probe.mjs
-net.mjs
-sync.mjs
-crawl.mjs
-CV Avelino Simão.pdf

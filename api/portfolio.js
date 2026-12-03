@@ -1,4 +1,4 @@
-import { loadPortfolioData } from "../lib/portfolio.mjs";
+import { loadPortfolioData } from "../src/portfolio.mjs";
 
 export default function handler(req, res) {
   const data = loadPortfolioData();

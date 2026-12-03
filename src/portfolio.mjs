@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const WORK_DIR = process.env.SHARLEE_ROOT || path.resolve(__dirname, "..");
-export const MIRROR_DIR = path.join(WORK_DIR, "mirror");
+export const PUBLIC_DIR = path.join(WORK_DIR, "public");
 export const DATA_FILE = path.join(WORK_DIR, "data", "portfolio.json");
 
 export function loadPortfolioData() {
@@ -130,15 +130,15 @@ function resolveHtmlTemplate(urlPath) {
 
   if (sub === "/") {
     return {
-      file: path.join(MIRROR_DIR, isFr ? "fr.html" : "index.html"),
+      file: path.join(PUBLIC_DIR, isFr ? "fr.html" : "index.html"),
       locale,
       slug: null,
     };
   }
 
   const rel = sub.replace(/^\/+/, "");
-  const exact = path.join(MIRROR_DIR, isFr ? path.join("fr", `${rel}.html`) : `${rel}.html`);
-  if (exact.startsWith(MIRROR_DIR + path.sep) && fs.existsSync(exact)) {
+  const exact = path.join(PUBLIC_DIR, isFr ? path.join("fr", `${rel}.html`) : `${rel}.html`);
+  if (exact.startsWith(PUBLIC_DIR + path.sep) && fs.existsSync(exact)) {
     const slugMatch = rel.match(/^work\/([^/]+)$/);
     return { file: exact, locale, slug: slugMatch ? slugMatch[1] : null };
   }
@@ -150,7 +150,7 @@ function resolveHtmlTemplate(urlPath) {
     const exists = data.projects.some((p) => p.slug === workMatch[1]);
     if (exists) {
       const tmpl = path.join(
-        MIRROR_DIR,
+        PUBLIC_DIR,
         isFr ? "fr/work/act-responsable.html" : "work/act-responsable.html"
       );
       return { file: tmpl, locale, slug: workMatch[1] };

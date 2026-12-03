@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, "..", "mirror");
+const ROOT = path.resolve(__dirname, "..", "public");
 
 function walkHtml(dir) {
   const out = [];

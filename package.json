@@ -6,6 +6,6 @@
   "description": "Portfólio de Avelino Carlos Simão",
   "scripts": {
     "build": "node scripts/build-next-data.mjs",
-    "start": "node serve.mjs"
+    "start": "node src/server.mjs"
   }
 }
