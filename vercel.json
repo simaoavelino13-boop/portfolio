@@ -1,13 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "node scripts/build-next-data.mjs",
+  "buildCommand": "",
   "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
   "functions": {
     "api/*.js": {
-      "includeFiles": "{data/**,public/**/*.html}"
+      "includeFiles": "{data/**,public/**/*.html,src/templates/**}"
     }
   },
   "rewrites": [
@@ -20,20 +20,20 @@
       "destination": "/api/page?route=/"
     },
     {
-      "source": "/(about|work|contact|links|fr)",
+      "source": "/(about|work|contact|links|en)",
       "destination": "/api/page?route=/$1"
     },
     {
-      "source": "/fr/(about|work|contact|links)",
-      "destination": "/api/page?route=/fr/$1"
+      "source": "/en/(about|work|contact|links)",
+      "destination": "/api/page?route=/en/$1"
     },
     {
       "source": "/work/:slug",
       "destination": "/api/page?route=/work/:slug"
     },
     {
-      "source": "/fr/work/:slug",
-      "destination": "/api/page?route=/fr/work/:slug"
+      "source": "/en/work/:slug",
+      "destination": "/api/page?route=/en/work/:slug"
     }
   ]
 }

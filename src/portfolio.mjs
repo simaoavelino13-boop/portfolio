@@ -6,6 +6,12 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const WORK_DIR = process.env.SHARLEE_ROOT || path.resolve(__dirname, "..");
 export const PUBLIC_DIR = path.join(WORK_DIR, "public");
 export const DATA_FILE = path.join(WORK_DIR, "data", "portfolio.json");
+export const PROJECT_TEMPLATE = path.join(
+  WORK_DIR,
+  "src",
+  "templates",
+  "project.html"
+);
 
 export function loadPortfolioData() {
   return JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
@@ -19,7 +25,7 @@ function buildProjectCard(p, locale) {
     metadata: [{ category: p.categories }, {}, {}],
     coverImage: {
       localizations: [{ locale, url: p.coverUrl }],
-      altText: `Cover of the project ${p.title}`,
+      altText: `Capa do projeto ${p.title}`,
     },
     color: { hex: p.color },
     colorDark: { hex: p.colorDark },
@@ -37,16 +43,16 @@ function buildNextProjects(projects) {
 }
 
 function buildFullProject(p, idx, locale) {
-  const isFr = locale === "fr";
-  const desc = isFr ? p.descriptionFR : p.descriptionEN;
+  const isEn = locale === "en";
+  const desc = isEn ? p.descriptionEN : p.descriptionPT;
   return {
     title: p.title,
     orderNumber: idx,
     coverImage: {
       localizations: [{ locale, url: p.coverUrl }],
-      altText: `Cover of the project ${p.title}`,
-      width: 3000,
-      height: 2000,
+      altText: `Capa do projeto ${p.title}`,
+      width: 1500,
+      height: 1000,
     },
     color: { hex: p.color },
     colorDark: { hex: p.colorDark },
@@ -62,7 +68,7 @@ function buildFullProject(p, idx, locale) {
         children: [
           {
             type: "heading-six",
-            children: [{ text: isFr ? "À propos du projet" : "About the project" }],
+            children: [{ text: isEn ? "About the project" : "Sobre o projeto" }],
           },
           {
             type: "paragraph",
@@ -76,23 +82,19 @@ function buildFullProject(p, idx, locale) {
 }
 
 function applyDynamicData(nextData, data, locale, slugOverride) {
-  const lang = locale === "fr" ? "fr" : "en";
-  const loc = data.profile[lang] || data.profile.en;
+  const lang = locale === "en" ? "en" : "pt";
+  const loc = data.profile[lang] || data.profile.pt;
+
+  nextData.locale = lang;
+  nextData.defaultLocale = "pt";
+  nextData.locales = ["pt", "en"];
+
+  if (nextData.props?.pageProps) {
+    nextData.props.pageProps.__lang = lang;
+  }
 
   if (nextData.props?.pageProps?.__namespaces?.common) {
-    Object.assign(nextData.props.pageProps.__namespaces.common, {
-      homeDescription: loc.homeDescription,
-      workDescription: loc.workDescription,
-      aboutDescription: loc.aboutDescription,
-      contactDescription: loc.contactDescription,
-      linksDescription: loc.linksDescription,
-      introRoleLine1: loc.roleLine1,
-      introRoleLine2: loc.roleLine2,
-      aboutText: loc.aboutText,
-      resumeName: loc.resumeName,
-      credit: loc.credit,
-      profilePic: loc.profilePic,
-    });
+    Object.assign(nextData.props.pageProps.__namespaces.common, loc);
   }
 
   if (nextData.page === "/links") {
@@ -124,36 +126,30 @@ function applyDynamicData(nextData, data, locale, slugOverride) {
 
 function resolveHtmlTemplate(urlPath) {
   const clean = decodeURIComponent(urlPath.split("?")[0]).replace(/\/+$/, "");
-  const isFr = clean === "/fr" || clean.startsWith("/fr/");
-  const locale = isFr ? "fr" : "en";
-  const sub = isFr ? clean.slice(3) || "/" : clean || "/";
+  const isEn = clean === "/en" || clean.startsWith("/en/");
+  const locale = isEn ? "en" : "pt";
+  const sub = isEn ? clean.slice(3) || "/" : clean || "/";
 
   if (sub === "/") {
     return {
-      file: path.join(PUBLIC_DIR, isFr ? "fr.html" : "index.html"),
+      file: path.join(PUBLIC_DIR, "index.html"),
       locale,
       slug: null,
     };
   }
 
   const rel = sub.replace(/^\/+/, "");
-  const exact = path.join(PUBLIC_DIR, isFr ? path.join("fr", `${rel}.html`) : `${rel}.html`);
+  const exact = path.join(PUBLIC_DIR, `${rel}.html`);
   if (exact.startsWith(PUBLIC_DIR + path.sep) && fs.existsSync(exact)) {
-    const slugMatch = rel.match(/^work\/([^/]+)$/);
-    return { file: exact, locale, slug: slugMatch ? slugMatch[1] : null };
+    return { file: exact, locale, slug: null };
   }
 
-  // Dynamic project fallback for any new slug added to data/portfolio.json
   const workMatch = rel.match(/^work\/([^/]+)$/);
   if (workMatch) {
     const data = loadPortfolioData();
     const exists = data.projects.some((p) => p.slug === workMatch[1]);
-    if (exists) {
-      const tmpl = path.join(
-        PUBLIC_DIR,
-        isFr ? "fr/work/act-responsable.html" : "work/act-responsable.html"
-      );
-      return { file: tmpl, locale, slug: workMatch[1] };
+    if (exists && fs.existsSync(PROJECT_TEMPLATE)) {
+      return { file: PROJECT_TEMPLATE, locale, slug: workMatch[1] };
     }
   }
 
@@ -164,7 +160,9 @@ export function renderDynamicHtml(urlPath) {
   const resolved = resolveHtmlTemplate(urlPath);
   if (!resolved || !fs.existsSync(resolved.file)) return null;
 
-  const html = fs.readFileSync(resolved.file, "utf8");
+  let html = fs.readFileSync(resolved.file, "utf8");
+  html = html.replace(/<html lang="[^"]*">/, `<html lang="${resolved.locale}">`);
+
   const m = html.match(
     /<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/
   );
@@ -180,22 +178,23 @@ export function renderDynamicHtml(urlPath) {
 
   return html.replace(
     m[0],
-    () => `<script id="__NEXT_DATA__" type="application/json">${JSON.stringify(nextData)}</script>`
+    () =>
+      `<script id="__NEXT_DATA__" type="application/json">${JSON.stringify(nextData)}</script>`
   );
 }
 
 export function renderDynamicNextData(urlPath) {
   const clean = decodeURIComponent(urlPath.split("?")[0]);
-  const m = clean.match(/^\/_next\/data\/[^/]+\/(en|fr)\/(.+)\.json$/);
+  const m = clean.match(/^\/_next\/data\/[^/]+\/(pt|en)\/(.+)\.json$/);
   if (!m) return null;
 
   const [, locale, routePath] = m;
   const pageUrl =
     routePath === "index"
-      ? locale === "en"
+      ? locale === "pt"
         ? "/"
         : `/${locale}`
-      : locale === "en"
+      : locale === "pt"
         ? `/${routePath}`
         : `/${locale}/${routePath}`;
 
