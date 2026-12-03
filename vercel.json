@@ -1,13 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "",
+  "buildCommand": null,
   "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
   "functions": {
     "api/*.js": {
-      "includeFiles": "{data/**,public/**/*.html,src/templates/**}"
+      "includeFiles": "data/**"
     }
   },
   "rewrites": [

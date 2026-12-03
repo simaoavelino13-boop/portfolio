@@ -6,12 +6,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const WORK_DIR = process.env.SHARLEE_ROOT || path.resolve(__dirname, "..");
 export const PUBLIC_DIR = path.join(WORK_DIR, "public");
 export const DATA_FILE = path.join(WORK_DIR, "data", "portfolio.json");
-export const PROJECT_TEMPLATE = path.join(
-  WORK_DIR,
-  "src",
-  "templates",
-  "project.html"
-);
+export const TEMPLATES_DIR = path.join(WORK_DIR, "data", "templates");
+export const PROJECT_TEMPLATE = path.join(TEMPLATES_DIR, "project.html");
 
 export function loadPortfolioData() {
   return JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
@@ -159,15 +155,15 @@ function resolveHtmlTemplate(urlPath) {
 
   if (sub === "/") {
     return {
-      file: path.join(PUBLIC_DIR, "index.html"),
+      file: path.join(TEMPLATES_DIR, "index.html"),
       locale,
       slug: null,
     };
   }
 
   const rel = sub.replace(/^\/+/, "");
-  const exact = path.join(PUBLIC_DIR, `${rel}.html`);
-  if (exact.startsWith(PUBLIC_DIR + path.sep) && fs.existsSync(exact)) {
+  const exact = path.join(TEMPLATES_DIR, `${rel}.html`);
+  if (exact.startsWith(TEMPLATES_DIR + path.sep) && fs.existsSync(exact)) {
     return { file: exact, locale, slug: null };
   }
 
