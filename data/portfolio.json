@@ -1,0 +1,101 @@
+{
+  "buildId": "hLtTu5RnonIOqK3ICPwGz",
+  "profile": {
+    "fullName": "Avelino Carlos Simão",
+    "shortName": "Avelino",
+    "location": "Luanda, Angola",
+    "email": "simaoavelino13@gmail.com",
+    "phone": "+244 935037678",
+    "cvUrl": "/cv-avelino-simao.pdf",
+    "en": {
+      "roleLine1": "I’m a Fullstack Developer",
+      "roleLine2": "React, Node.js & SQL",
+      "homeDescription": "Avelino Carlos Simão is a Fullstack Developer from Luanda, Angola, studying at Escola 42 Luanda with experience in React, Node.js, and SQL databases.",
+      "workDescription": "A selection of Avelino Carlos Simão's projects and technical work.",
+      "aboutDescription": "Learn more about Avelino Carlos Simão's background, Escola 42 Luanda, JD Technology internship, and CV.",
+      "contactDescription": "Get in touch with Avelino Carlos Simão — Email: simaoavelino13@gmail.com | Phone: +244 935037678 | Luanda, Angola.",
+      "linksDescription": "Links and contact channels for Avelino Carlos Simão.",
+      "aboutText": "Hey, I’m Avelino Carlos Simão, a Fullstack Developer based in Luanda, Angola, currently studying Programming at Escola 42 Luanda. During my internship at JD Technology, I helped build the company’s institutional website, implementing Node.js backend features, external API integrations, SQL databases (MySQL, PostgreSQL), and responsive React interfaces. I also work with Python, PHP, C, HTML5, CSS3, Linux, and Git.",
+      "resumeName": "Download CV (PDF)",
+      "credit": "Designed and coded by Avelino Carlos Simão",
+      "profilePic": "Portrait of Avelino Carlos Simão"
+    },
+    "fr": {
+      "roleLine1": "Je suis développeur Fullstack",
+      "roleLine2": "React, Node.js & SQL",
+      "homeDescription": "Avelino Carlos Simão est un développeur Fullstack basé à Luanda, en Angola, étudiant à l’École 42 Luanda, avec de l’expérience en React, Node.js et bases de données SQL.",
+      "workDescription": "Une sélection des projets et réalisations techniques d’Avelino Carlos Simão.",
+      "aboutDescription": "Découvrez le parcours d’Avelino Carlos Simão, sa formation à l’École 42 Luanda, son stage chez JD Technology et son CV.",
+      "contactDescription": "Contactez Avelino Carlos Simão — E-mail : simaoavelino13@gmail.com | Téléphone : +244 935037678 | Luanda, Angola.",
+      "linksDescription": "Liens et moyens de contact pour Avelino Carlos Simão.",
+      "aboutText": "Bonjour, je suis Avelino Carlos Simão, développeur Fullstack basé à Luanda, en Angola, et étudiant en programmation à l’École 42 Luanda. Lors de mon stage chez JD Technology, j’ai contribué au site institutionnel de l’entreprise (Node.js, APIs RESTful, SQL MySQL/PostgreSQL et interfaces React). Je maîtrise également Python, PHP, C, HTML5, CSS3, Linux et Git.",
+      "resumeName": "Télécharger le CV (PDF)",
+      "credit": "Créé et développé par Avelino Carlos Simão",
+      "profilePic": "Portrait d’Avelino Carlos Simão"
+    }
+  },
+  "links": [
+    { "url": "/", "name": "Portfolio" },
+    { "url": "/cv-avelino-simao.pdf", "name": "CV / Resume (PDF)" },
+    { "url": "mailto:simaoavelino13@gmail.com", "name": "simaoavelino13@gmail.com" },
+    { "url": "tel:+244935037678", "name": "+244 935037678" }
+  ],
+  "projects": [
+    {
+      "slug": "ultimate-burn",
+      "title": "Ultimate Burn CrossFit",
+      "state": "new",
+      "coverUrl": "/assets/remote/41514dab7c-cm7rr38gep0kx08ur49lovevv.webp",
+      "color": "#d94f30",
+      "colorDark": "#ff8566",
+      "categories": ["webDevelopment", "uxUiDesign"],
+      "year": 2026,
+      "client": "Ultimate Burn CrossFit",
+      "website": "https://ultimate-burn-crossfit-site.vercel.app/",
+      "descriptionEN": "Official website for Ultimate Burn CrossFit, a CrossFit box located at Marginal de Luanda, Angola. Built with a modern responsive interface, class schedules, plans, and direct contact flows.",
+      "descriptionFR": "Site officiel d’Ultimate Burn CrossFit, box de CrossFit située à la Marginal de Luanda, en Angola. Conçu avec une interface moderne et réactive, horaires des cours, formules et prise de contact."
+    },
+    {
+      "slug": "fabulous-planner",
+      "title": "Fabulous Planner",
+      "state": "normal",
+      "coverUrl": "/assets/remote/45c2d0dc0b-cm7rq5glpo27o07ukwp1itrg2.webp",
+      "color": "#9c4a6b",
+      "colorDark": "#f0a3c2",
+      "categories": ["webDevelopment", "uxUiDesign", "branding"],
+      "year": 2026,
+      "client": "Fabulous Planner Eventos & Solutions",
+      "website": "https://fabulous-planner-eventos-solutions.vercel.app/",
+      "descriptionEN": "Institutional web platform for Fabulous Planner — Eventos & Solutions in Angola, showcasing corporate and social event planning services with a clean, responsive layout.",
+      "descriptionFR": "Plateforme web institutionnelle pour Fabulous Planner — Eventos & Solutions en Angola, présentant les services d’organisation d’événements corporatifs et sociaux."
+    },
+    {
+      "slug": "ver-go",
+      "title": "verGo",
+      "state": "normal",
+      "coverUrl": "/assets/remote/9f6fddcc5d-cm7rqa5voo2gj08urw6x6qk8w.webp",
+      "color": "#306895",
+      "colorDark": "#7cc4ff",
+      "categories": ["webDevelopment", "uxUiDesign"],
+      "year": 2026,
+      "client": "verGo Angola",
+      "website": "https://ver-go.vercel.app/",
+      "descriptionEN": "verGo — Cinema ticketing web application in Angola. Designed for fast movie discovery, showtime browsing, and a streamlined ticket booking experience.",
+      "descriptionFR": "verGo — Application web de billetterie de cinéma en Angola, conçue pour découvrir les films à l’affiche, consulter les séances et réserver des billets facilement."
+    },
+    {
+      "slug": "md-flor-spa",
+      "title": "MD Flor Spa",
+      "state": "normal",
+      "coverUrl": "/assets/remote/53b7ee88e2-cm7rs8yutpyup07ursumcy3r7.webp",
+      "color": "#30958c",
+      "colorDark": "#89dfd6",
+      "categories": ["webDevelopment", "uxUiDesign", "branding"],
+      "year": 2026,
+      "client": "MD Flor Spa",
+      "website": "https://md-flor-spa.vercel.app/",
+      "descriptionEN": "Website for MD Flor Spa, an aesthetics and wellness studio in Talatona, Luanda, presenting treatments, booking information, and visual identity.",
+      "descriptionFR": "Site web pour MD Flor Spa, centre d’esthétique et de bien-être à Talatona, Luanda, présentant les soins, la prise de rendez-vous et l’identité visuelle."
+    }
+  ]
+}

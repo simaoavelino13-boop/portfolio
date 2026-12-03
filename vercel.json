@@ -4,5 +4,36 @@
   "buildCommand": "node scripts/build-next-data.mjs",
   "outputDirectory": "mirror",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "functions": {
+    "api/*.js": {
+      "includeFiles": "{data/**,mirror/**/*.html}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/_next/data/:path*",
+      "destination": "/api/next-data?path=/_next/data/:path*"
+    },
+    {
+      "source": "/",
+      "destination": "/api/page?route=/"
+    },
+    {
+      "source": "/(about|work|contact|links|fr)",
+      "destination": "/api/page?route=/$1"
+    },
+    {
+      "source": "/fr/(about|work|contact|links)",
+      "destination": "/api/page?route=/fr/$1"
+    },
+    {
+      "source": "/work/:slug",
+      "destination": "/api/page?route=/work/:slug"
+    },
+    {
+      "source": "/fr/work/:slug",
+      "destination": "/api/page?route=/fr/work/:slug"
+    }
+  ]
 }
