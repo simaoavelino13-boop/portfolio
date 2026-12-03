@@ -1,0 +1,11 @@
+{
+  "name": "avelino-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portfólio de Avelino Carlos Simão",
+  "scripts": {
+    "build": "node scripts/build-next-data.mjs",
+    "start": "node serve.mjs"
+  }
+}

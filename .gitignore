@@ -1,0 +1,6 @@
+node_modules/
+.sync-*
+shots/
+*.pid
+*.log
+*.out
