@@ -112,6 +112,14 @@
       "name": "Portfólio"
     },
     {
+      "url": "https://wa.me/244935037678",
+      "name": "WhatsApp (+244 935037678)"
+    },
+    {
+      "url": "tel:+244935037678",
+      "name": "Telefone (+244 935037678)"
+    },
+    {
       "url": "https://www.instagram.com/avelinosimao_/",
       "name": "Instagram"
     },
@@ -126,10 +134,6 @@
     {
       "url": "mailto:simaoavelino13@gmail.com",
       "name": "simaoavelino13@gmail.com"
-    },
-    {
-      "url": "tel:+244935037678",
-      "name": "+244 935037678"
     }
   ],
   "projects": [
