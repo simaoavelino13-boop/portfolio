@@ -120,6 +120,11 @@ function applyDynamicData(nextData, data, locale, slugOverride) {
     Object.assign(nextData.props.pageProps.__namespaces.common, loc);
   }
 
+  if (nextData.page === "/about") {
+    nextData.props.pageProps.error = true;
+    nextData.props.pageProps.data = null;
+  }
+
   if (nextData.page === "/links") {
     nextData.props.pageProps.links = data.links;
   }
